@@ -31,13 +31,13 @@
   },
   {
     "name": "양념갈비",
-    "file": "/images/restaurant/marinated-ribs.jpg",
-    "source": "https://naverbooking-phinf.pstatic.net/20250428_36/1745815314250bQNhc_JPEG/image.jpg",
-    "sourcePage": "https://m.booking.naver.com/order/bizes/460848/items/3735484",
-    "channel": "네이버 주문 매장 메뉴",
-    "checkedAt": "2026-10-24",
-    "downloadUrl": "https://naverbooking-phinf.pstatic.net/20250428_36/1745815314250bQNhc_JPEG/image.jpg?type=f459_345_60_sharpen",
-    "modification": "배포 서버의 상세 메뉴용 이미지; 화면에서 비율에 맞춰 자름."
+    "file": "/images/restaurant/marinated-ribs.webp",
+    "source": null,
+    "sourcePage": null,
+    "channel": "관리자 화면에서 직접 올린 매장 사진",
+    "checkedAt": "2026-10-31",
+    "downloadUrl": null,
+    "modification": "PNG 원본을 WebP로 변환; 화면에서 비율에 맞춰 자름."
   },
   {
     "name": "내장탕",
@@ -71,12 +71,22 @@
   },
   {
     "name": "몸국",
-    "file": "/images/restaurant/momguk.jpg",
+    "file": "/images/restaurant/momguk.webp",
     "source": "https://imagefarm.baemin.com/smartmenuimage/upload/image/2025/7/17/wwX8Oh3Cz08ynT2bH8QYp42iChlUcBmsKMFGxpLw2fX72puqSJCZCJ92zM1E_OCv0qkhgz5x9bluaGj1Q-PnoQ==.jpg",
     "sourcePage": "https://pcmap.place.naver.com/restaurant/1742606757/menu/1041592502",
     "channel": "네이버 플레이스 배민 연동 메뉴",
     "checkedAt": "2026-10-24",
     "downloadUrl": "https://imagefarm.baemin.com/smartmenuimage/upload/image/2025/7/17/wwX8Oh3Cz08ynT2bH8QYp42iChlUcBmsKMFGxpLw2fX72puqSJCZCJ92zM1E_OCv0qkhgz5x9bluaGj1Q-PnoQ==.jpg",
-    "modification": "원본 JPEG; 화면에서 비율에 맞춰 자름."
+    "modification": "원본 JPEG를 960x720 WebP로 변환; 화면에서 비율에 맞춰 자름."
+  },
+  {
+    "name": "흑돼지주물럭",
+    "file": "/images/restaurant/black-pork-stir-fry.webp",
+    "source": null,
+    "sourcePage": null,
+    "channel": "관리자 화면에서 직접 올린 매장 사진",
+    "checkedAt": "2026-10-31",
+    "downloadUrl": null,
+    "modification": "PNG 원본을 WebP로 변환; 화면에서 비율에 맞춰 자름."
   }
 ]

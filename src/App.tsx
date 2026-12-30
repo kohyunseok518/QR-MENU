@@ -3,18 +3,16 @@ import {
   Wine,
   LayoutGrid,
   Flame,
-  RefreshCw,
   Soup,
   Utensils,
-  CircleAlert,
 } from "lucide-react";
 import { BrandMark } from "./components/BrandMark";
 import { BrandWordmark } from "./components/BrandWordmark";
 import { LanguageSelect } from "./components/LanguageSelect";
 import { MenuCard } from "./components/MenuCard";
 import { MenuDetail } from "./components/MenuDetail";
+import { catalog } from "./data/catalog";
 import { useLocale } from "./hooks/useLocale";
-import { useMenuCatalog } from "./hooks/useMenuCatalog";
 import { useMenuDialog } from "./hooks/useMenuDialog";
 import "./styles.css";
 
@@ -22,20 +20,17 @@ const categoryIcons = [Soup, Flame, Utensils, Wine];
 
 export default function App() {
   const { locale, setLocale, t } = useLocale();
-  const { state, reload } = useMenuCatalog();
   const dialog = useMenuDialog();
   const [categoryId, setCategoryId] = useState("all");
   const menuStart = useRef<HTMLElement>(null);
-  const catalog = state.status === "ready" ? state.catalog : null;
-  const selectedCategory = catalog?.categories.find(
+  const selectedCategory = catalog.categories.find(
     (category) => category.id === categoryId,
   );
-  const visibleItems =
-    catalog?.items.filter(
-      (item) => !selectedCategory || item.categoryId === selectedCategory.id,
-    ) ?? [];
+  const visibleItems = catalog.items.filter(
+    (item) => !selectedCategory || item.categoryId === selectedCategory.id,
+  );
   const selectedItem =
-    catalog?.items.find((item) => item.id === dialog.selectedId) ?? null;
+    catalog.items.find((item) => item.id === dialog.selectedId) ?? null;
   function selectCategory(id: string, button: HTMLButtonElement) {
     setCategoryId(id);
     button.scrollIntoView({
@@ -78,7 +73,7 @@ export default function App() {
               <LayoutGrid size={16} aria-hidden="true" />
               {t.all}
             </button>
-            {catalog?.categories.map((category, index) => {
+            {catalog.categories.map((category, index) => {
               const Icon = categoryIcons[index] ?? Utensils;
               return (
                 <button
@@ -99,55 +94,26 @@ export default function App() {
         <section
           className="menu-section container"
           aria-label={selectedCategory?.name[locale] ?? t.menu}
-          aria-busy={state.status === "loading"}
         >
-          {state.status === "loading" && (
-            <>
-              <p className="sr-only" role="status">
-                {t.loading}
-              </p>
-              <div className="menu-grid" aria-hidden="true">
-                {Array.from({ length: 8 }, (_, index) => (
-                  <div className="skeleton-card" key={index}>
-                    <span />
-                    <i />
-                    <i />
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
-          {state.status === "error" && (
-            <div className="state-message" role="alert">
-              <CircleAlert size={32} />
-              <h3>{t.errorTitle}</h3>
-              <p>{t.errorDescription}</p>
-              <button className="retry-button" onClick={reload}>
-                <RefreshCw size={15} />
-                {t.retry}
-              </button>
+          {visibleItems.length ? (
+            <div className="menu-grid">
+              {visibleItems.map((item, index) => (
+                <MenuCard
+                  key={item.id}
+                  item={item}
+                  locale={locale}
+                  priority={index < 2}
+                  onOpen={() => dialog.open(item.id)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="state-message">
+              <BrandMark />
+              <h3>{t.emptyTitle}</h3>
+              <p>{t.emptyDescription}</p>
             </div>
           )}
-          {catalog &&
-            (visibleItems.length ? (
-              <div className="menu-grid">
-                {visibleItems.map((item, index) => (
-                  <MenuCard
-                    key={item.id}
-                    item={item}
-                    locale={locale}
-                    priority={index < 2}
-                    onOpen={() => dialog.open(item.id)}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="state-message">
-                <BrandMark />
-                <h3>{t.emptyTitle}</h3>
-                <p>{t.emptyDescription}</p>
-              </div>
-            ))}
         </section>
       </main>
       <MenuDetail

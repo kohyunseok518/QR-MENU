@@ -16,10 +16,6 @@ interface Copy {
   allergenNone: string;
   allergenCheck: string;
   perServing: string;
-  loading: string;
-  errorTitle: string;
-  errorDescription: string;
-  retry: string;
   emptyTitle: string;
   emptyDescription: string;
   photoMissing: string;
@@ -45,10 +41,6 @@ export const copy: Record<Locale, Copy> = {
     allergenNone: "등록된 알레르기 유발 재료가 없어요.",
     allergenCheck: "알레르기가 있다면 주문 전 직원에게 꼭 확인해 주세요.",
     perServing: "1인분 기준",
-    loading: "정성껏 메뉴를 준비하고 있어요",
-    errorTitle: "메뉴를 불러오지 못했어요",
-    errorDescription: "연결 상태를 확인한 후 다시 시도해 주세요.",
-    retry: "다시 불러오기",
     emptyTitle: "메뉴를 준비하고 있어요",
     emptyDescription: "잠시 후 다시 찾아주세요.",
     photoMissing: "사진 준비 중",
@@ -73,10 +65,6 @@ export const copy: Record<Locale, Copy> = {
     allergenCheck:
       "If you have an allergy, please check with our team before ordering.",
     perServing: "Per serving",
-    loading: "Preparing your menu",
-    errorTitle: "We couldn’t load the menu",
-    errorDescription: "Please check your connection and try again.",
-    retry: "Try again",
     emptyTitle: "Our menu is being prepared",
     emptyDescription: "Please check back shortly.",
     photoMissing: "Photo coming soon",
@@ -100,10 +88,6 @@ export const copy: Record<Locale, Copy> = {
     allergenNone: "未登记含过敏原的食材。",
     allergenCheck: "如有食物过敏，请在点餐前向店员确认。",
     perServing: "每份",
-    loading: "正在准备菜单",
-    errorTitle: "暂时无法加载菜单",
-    errorDescription: "请检查网络连接后重试。",
-    retry: "重新加载",
     emptyTitle: "菜单正在准备中",
     emptyDescription: "请稍后再来看看。",
     photoMissing: "图片准备中",
@@ -127,10 +111,6 @@ export const copy: Record<Locale, Copy> = {
     allergenNone: "未登記含過敏原的食材。",
     allergenCheck: "如有食物過敏，請在點餐前向店員確認。",
     perServing: "每份",
-    loading: "正在準備菜單",
-    errorTitle: "暫時無法載入菜單",
-    errorDescription: "請檢查網路連線後重試。",
-    retry: "重新載入",
     emptyTitle: "菜單正在準備中",
     emptyDescription: "請稍後再來看看。",
     photoMissing: "圖片準備中",
